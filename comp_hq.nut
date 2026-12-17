@@ -14,7 +14,7 @@ function TransportGoals::UpdateHQSign(company_data)
 	else if(hq_exist)
 	{
 		// The HQ exist
-		local sign_text = GSText(GSText.STR_SCORE, (company_data._goal_value - GOAL_STEP_SIZE));
+		local sign_text = GSText(GSText.STR_SCORE, (company_data._goal_value - GetGoalStepSize()));
 		if(company_data._hq_sign == null)
 		{
 			// HQ exist, but no sign yet => create new sign
@@ -23,7 +23,7 @@ function TransportGoals::UpdateHQSign(company_data)
 		else
 		{
 			// HQ exist as well as a sign
-			if(GSSign.GetLocation(company_data._hq_sign) == hq_tile)
+			if(GSSign.GetLocation(company_data._hq_sign) == hq_sign_loc)
 			{
 				// The sign is at the right location => update only the text contents
 				GSSign.SetName(company_data._hq_sign, sign_text);
@@ -32,7 +32,7 @@ function TransportGoals::UpdateHQSign(company_data)
 			{
 				// The sign exist, but at the wrong tile
 				GSSign.RemoveSign(company_data._hq_sign);
-				company_data._hq_sign = GSSign.BuildSign(hq_tile, sign_text);
+				company_data._hq_sign = GSSign.BuildSign(hq_sign_loc, sign_text);
 			}
 		}
 	}
