@@ -36,7 +36,8 @@ function TransportGoals::UpdateGoalList()
 		// Does the company exist in the game?
 		if (GSCompany.ResolveCompanyID(c) == GSCompany.COMPANY_INVALID) {
 			if (existing != null) {
-				// Remove data for no longer existing company
+				// Remove data for no longer existing company (and its HQ sign)
+				if (existing._hq_sign != null && GSSign.IsValidSign(existing._hq_sign)) GSSign.RemoveSign(existing._hq_sign);
 				this._per_company.remove(existing_index);
 			}
 			continue;
@@ -65,7 +66,10 @@ function TransportGoals::ScanGoals()
 		if (IsCargoMode() && company_data._cargo != null) continue;
 
 		local delivered = GSCompany.GetQuarterlyCargoDelivered(company_data._company, GSCompany.CURRENT_QUARTER + 1	);
-		local veh_count = GSVehicleList().Count();
+		local veh_list = GSVehicleList();
+		veh_list.Valuate(GSVehicle.GetOwner);
+		veh_list.KeepValue(company_data._company);
+		local veh_count = veh_list.Count();
 
 		company_data._vehicle_count_average = (company_data._vehicle_count_average * 5 + veh_count * 100) / 6;
 

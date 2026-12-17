@@ -220,7 +220,7 @@ function TransportGoals::Start()
 		this.ScanGoals();
 
 		local ticks_used = GSController.GetTick() - loop_start_tick;
-		this.Sleep(max(1, 5 * 74 - ticks_used)); // 5 ticks per second, 74 ticks per second is the default game speed
+		this.Sleep(max(1, 5 * 74 - ticks_used)); // about 5 in-game days (74 ticks per day)
 	}
 
 
@@ -235,7 +235,7 @@ function max(x1, x2)
 
 function TransportGoals::HandleEvents()
 {
-	if(GSEventController.IsEventWaiting())
+	while(GSEventController.IsEventWaiting())
 	{
 		local ev = GSEventController.GetNextEvent();
 

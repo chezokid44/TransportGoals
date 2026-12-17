@@ -27,7 +27,7 @@ function TransportGoals::Load(version, table)
 	}
 	else
 	{
-		GSLog.Info("Loading from version " + SELF_VERSION + " of TransportGoals.");
+		GSLog.Info("Loading from version " + version + " of TransportGoals.");
 	   	//GSLog.Warning("Version 1 did not support save/load, so you will get duplicate goals.");
 	}
 	this._loaded_data = table;
