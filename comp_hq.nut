@@ -14,7 +14,7 @@ function TransportGoals::UpdateHQSign(company_data)
 	else if(hq_exist)
 	{
 		// The HQ exist
-		local sign_text = GSText(GSText.STR_SCORE, (company_data._goal_value - GOAL_STEP_SIZE));
+		local sign_text = GSText(GSText.STR_SCORE, (company_data._goal_value - GetGoalStepSize()));
 		if(company_data._hq_sign == null)
 		{
 			// HQ exist, but no sign yet => create new sign
